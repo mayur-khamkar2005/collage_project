@@ -20,7 +20,6 @@ export const productService = {
   },
 
   create: async (productData) => {
-    // Check if data is FormData (with file upload)
     if (productData instanceof FormData) {
       return await api.post('/products', productData, {
         headers: {
@@ -32,7 +31,6 @@ export const productService = {
   },
 
   update: async (id, productData) => {
-    // Check if data is FormData (with file upload)
     if (productData instanceof FormData) {
       return await api.put(`/products/${id}`, productData, {
         headers: {

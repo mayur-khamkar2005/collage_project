@@ -16,10 +16,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background:
-      radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 32%),
-      radial-gradient(circle at top right, rgba(249, 115, 22, 0.12), transparent 28%),
-      linear-gradient(180deg, #f8fbff 0%, #f8fafc 45%, #ffffff 100%);
+      radial-gradient(circle at top left, rgba(14, 165, 233, 0.16), transparent 30%),
+      radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 26%),
+      radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.88), transparent 22%),
+      linear-gradient(180deg, #f5f9ff 0%, #f8fafc 42%, #ffffff 100%);
     color: #0f172a;
+    line-height: 1.5;
+  }
+
+  #root {
+    min-height: 100vh;
   }
 
   button,
@@ -41,39 +47,79 @@
   }
 
   .surface-card {
-    @apply rounded-[28px] border border-slate-200/80 bg-white/90 shadow-xl shadow-slate-900/5 backdrop-blur;
+    @apply relative isolate rounded-[30px] border border-white/70 bg-white/85 shadow-[0_18px_65px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl;
+  }
+
+  .surface-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 32%),
+      radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 28%);
+    pointer-events: none;
+  }
+
+  .surface-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .surface-subtle {
+    @apply rounded-[26px] border border-slate-200/80 bg-slate-50/80 shadow-sm shadow-slate-900/5;
   }
 
   .section-heading {
-    @apply text-3xl font-semibold tracking-tight text-slate-900;
+    @apply text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl;
   }
 
   .eyebrow {
-    @apply inline-flex items-center rounded-full border border-primary-200 bg-primary-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-primary-700;
+    @apply inline-flex items-center rounded-full border border-primary-200/80 bg-primary-50/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-700 shadow-sm;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-primary-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-600 to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/20 transition hover:-translate-y-0.5 hover:from-primary-700 hover:to-sky-600 focus:outline-none focus:ring-2 focus:ring-primary-200 disabled:cursor-not-allowed disabled:opacity-70;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-primary-200 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-100;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-primary-200 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-100 disabled:cursor-not-allowed disabled:opacity-70;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center rounded-full border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-100;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-700 shadow-sm shadow-red-200/50 transition hover:-translate-y-0.5 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-100 disabled:cursor-not-allowed disabled:opacity-70;
   }
 
   .field {
-    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary-300 focus:ring-4 focus:ring-primary-100;
+    @apply w-full rounded-2xl border border-slate-200/90 bg-white/90 px-4 py-3 text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition placeholder:text-slate-400 focus:border-primary-300 focus:ring-4 focus:ring-primary-100;
   }
 
   .textarea-field {
-    @apply min-h-[120px] w-full resize-y rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-primary-300 focus:ring-4 focus:ring-primary-100;
+    @apply min-h-[120px] w-full resize-y rounded-2xl border border-slate-200/90 bg-white/90 px-4 py-3 text-slate-900 shadow-sm shadow-slate-900/5 outline-none transition placeholder:text-slate-400 focus:border-primary-300 focus:ring-4 focus:ring-primary-100;
   }
 
   .badge-chip {
-    @apply inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600;
+    @apply inline-flex items-center rounded-full border border-white/70 bg-white/85 px-3 py-1 text-xs font-medium text-slate-600 shadow-sm shadow-slate-900/5;
+  }
+
+  .meta-card {
+    @apply rounded-[26px] border border-white/80 bg-white/75 px-5 py-4 text-sm text-slate-500 shadow-inner shadow-white/50;
+  }
+
+  .stat-card {
+    @apply rounded-[28px] border border-white/80 bg-white/75 px-5 py-5 shadow-lg shadow-slate-900/5 backdrop-blur;
+  }
+
+  .icon-shell {
+    @apply inline-flex rounded-2xl border border-white/80 bg-white/85 p-3 text-primary-600 shadow-sm shadow-slate-900/5;
+  }
+
+  .section-copy {
+    @apply text-sm leading-6 text-slate-500;
+  }
+
+  .soft-divider {
+    @apply border-t border-slate-200/80;
   }
 
   .line-clamp-2 {

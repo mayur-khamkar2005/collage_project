@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { clearCart } from '../store/slices/cartSlice';
 import { orderService } from '../services/orderService';
 import { formatPrice } from '../utils/formatters';
+import CatalogHeader from '../components/shared/CatalogHeader';
 import { toast } from '../utils/toast';
 
 const Checkout = () => {
@@ -60,13 +61,16 @@ const Checkout = () => {
 
   return (
     <div className="page-shell space-y-8 py-2">
-      <section className="surface-card px-6 py-8 md:px-8">
-        <span className="eyebrow">Checkout</span>
-        <h1 className="section-heading mt-3">Complete your order with a safer backend flow</h1>
-        <p className="mt-3 max-w-2xl text-slate-500">
-          Your shipping details are captured here and the server validates inventory again before saving the order.
-        </p>
-      </section>
+      <CatalogHeader
+        eyebrow="Checkout"
+        title="Review your order details"
+        description="Add your delivery address and place your order when you are ready."
+        meta={
+          <>
+            Total due <span className="font-semibold text-slate-900">{formatPrice(total)}</span>
+          </>
+        }
+      />
 
       <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <section className="surface-card p-6 md:p-8">
@@ -140,11 +144,11 @@ const Checkout = () => {
           </form>
         </section>
 
-        <aside className="surface-card h-fit p-6 md:p-8">
+        <aside className="surface-card h-fit p-6 md:p-8 lg:sticky lg:top-28">
           <h2 className="text-2xl font-semibold tracking-tight text-slate-950">Order summary</h2>
           <div className="mt-6 space-y-4">
             {items.map((item) => (
-              <div key={item._id} className="flex gap-4 rounded-[24px] bg-slate-50 p-4">
+              <div key={item._id} className="surface-subtle flex gap-4 p-4">
                 <img
                   src={item.image || '/fallback-image.svg'}
                   alt={item.name}
@@ -161,7 +165,7 @@ const Checkout = () => {
             ))}
           </div>
 
-          <div className="mt-6 rounded-[24px] bg-slate-50 p-5">
+          <div className="surface-subtle mt-6 p-5">
             <div className="flex items-center justify-between text-sm text-slate-500">
               <span>Subtotal</span>
               <span>{formatPrice(total)}</span>

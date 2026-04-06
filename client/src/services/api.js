@@ -9,7 +9,6 @@ const api = axios.create({
   }
 });
 
-// Request interceptor - Add token to requests
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -23,22 +22,18 @@ api.interceptors.request.use(
   }
 );
 
-// Response interceptor - Handle errors
 api.interceptors.response.use(
   (response) => {
     return response.data;
   },
   (error) => {
-    // Extract error message safely
     const message = error.response?.data?.message || 
                     error.message || 
                     'Something went wrong';
     
-    // Handle unauthorized - logout user
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      // Only redirect if not already on login page
       if (!window.location.pathname.includes('/login')) {
         window.location.href = '/login';
       }

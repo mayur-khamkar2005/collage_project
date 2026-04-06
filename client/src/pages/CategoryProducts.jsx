@@ -66,9 +66,9 @@ const CategoryProducts = () => {
       <div className="page-shell py-8">
         <EmptyState
           title="Category not found"
-          message="That category does not exist in the current storefront. Try jumping back to the full catalog."
+          message="That section is not available right now. Head back to the shop to see everything."
           action={() => navigate('/products')}
-          actionLabel="Open catalog"
+          actionLabel="Shop all products"
         />
       </div>
     );
@@ -77,8 +77,8 @@ const CategoryProducts = () => {
   return (
     <div className="page-shell space-y-8 py-2">
       <CatalogHeader
-        eyebrow={`${category.label} collection`}
-        title={`Shop every ${category.label.toLowerCase()} product in one place`}
+        eyebrow={category.label}
+        title={`Shop ${category.label.toLowerCase()} picks`}
         description={category.description}
         meta={
           <>
@@ -89,7 +89,7 @@ const CategoryProducts = () => {
         actions={
           <>
             <Link to="/products" className="btn-secondary">
-              Back to catalog
+              Back to shop
             </Link>
             <span className="badge-chip">
               Page {pagination.current} of {pagination.pages}
@@ -116,8 +116,8 @@ const CategoryProducts = () => {
       <CategoryShowcase
         products={products}
         selectedCategory={category.slug}
-        title={`Explore more from ${category.label}`}
-        description="Move between dedicated category pages while keeping the same clean browsing flow."
+        title="Shop more categories"
+        description={`Browse other departments or keep shopping in ${category.label}.`}
         allCategoriesHref="/products"
       />
 
@@ -126,7 +126,7 @@ const CategoryProducts = () => {
         loading={loading}
         loadingMessage={`Loading ${category.label.toLowerCase()} products...`}
         emptyTitle={`No ${category.label.toLowerCase()} products match these filters`}
-        emptyMessage="Try clearing one of the filters or head back to the full catalog to browse more products."
+        emptyMessage="Try clearing a filter or head back to the shop to browse more products."
         action={() => setFilters(defaultFilters)}
         actionLabel="Reset filters"
       />

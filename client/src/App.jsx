@@ -14,6 +14,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Orders from './pages/Orders';
 import Wishlist from './pages/Wishlist';
+import AdminProducts from './pages/AdminProducts';
 import { authService } from './services/authService';
 import { wishlistService } from './services/wishlistService';
 import { clearWishlist, setWishlist } from './store/slices/wishlistSlice';
@@ -24,7 +25,7 @@ const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useSelector((state) => state.auth);
 
   if (loading) {
-    return <LoadingSpinner size="lg" message="Restoring your session..." />;
+    return <LoadingSpinner size="lg" message="Getting your account ready..." />;
   }
 
   if (!isAuthenticated) {
@@ -38,7 +39,7 @@ const AdminRoute = ({ children }) => {
   const { isAuthenticated, user, loading } = useSelector((state) => state.auth);
 
   if (loading) {
-    return <LoadingSpinner size="lg" message="Checking access..." />;
+    return <LoadingSpinner size="lg" message="Opening your account..." />;
   }
 
   if (!isAuthenticated) {
@@ -129,7 +130,7 @@ function App() {
     <Router>
       <div className="min-h-screen bg-transparent text-slate-900">
         <Navbar />
-        <main className="pb-16 pt-6">
+        <main className="pb-20 pt-6 md:pt-8">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<ProductList />} />
@@ -166,19 +167,7 @@ function App() {
               path="/admin"
               element={
                 <AdminRoute>
-                  <div className="page-shell py-8">
-                    <div className="surface-card px-8 py-12 text-center">
-                      <span className="eyebrow">Admin access</span>
-                      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950">
-                        Admin workspace is ready for expansion
-                      </h1>
-                      <p className="mx-auto mt-4 max-w-2xl text-slate-500">
-                        The backend already supports admin product and order actions. This frontend
-                        space is now a polished placeholder instead of a dead-end route, so admins
-                        can land here safely while the full dashboard grows.
-                      </p>
-                    </div>
-                  </div>
+                  <AdminProducts />
                 </AdminRoute>
               }
             />
@@ -192,7 +181,7 @@ function App() {
                       This page went missing
                     </h1>
                     <p className="mx-auto mt-4 max-w-xl text-slate-500">
-                      The route you requested does not exist in the current storefront.
+                      That page is not available right now. Head back to the shop and keep browsing.
                     </p>
                     <Link to="/" className="btn-primary mt-8">
                       Back to home

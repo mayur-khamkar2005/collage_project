@@ -1,5 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import CatalogHeader from '../components/shared/CatalogHeader';
 import ProductCard from '../components/shared/ProductCard';
 import LoadingSpinner from '../components/shared/LoadingSpinner';
 import EmptyState from '../components/shared/EmptyState';
@@ -14,18 +15,28 @@ const Wishlist = () => {
 
   return (
     <div className="page-shell space-y-8 py-2">
-      <section className="surface-card px-6 py-8 md:px-8">
-        <span className="eyebrow">Wishlist</span>
-        <h1 className="section-heading mt-3">Everything you saved for later</h1>
-        <p className="mt-3 max-w-2xl text-slate-500">
-          Your saved products now have a real home instead of only a button on each card.
-        </p>
-      </section>
+      <CatalogHeader
+        eyebrow="Wishlist"
+        title="Everything you saved for later"
+        description="Keep your favorite finds here and come back when you are ready to buy."
+        meta={
+          <>
+            <span className="font-semibold text-slate-900">{items.length}</span> saved products
+          </>
+        }
+        actions={
+          <>
+            <Link to="/products" className="btn-secondary">
+              Browse more products
+            </Link>
+          </>
+        }
+      />
 
       {items.length === 0 ? (
         <EmptyState
           title="Your wishlist is empty"
-          message="Tap the heart on any product card and it will appear here."
+          message="Tap the heart on any product and it will show up here."
           action={() => navigate('/products')}
           actionLabel="Browse products"
         />

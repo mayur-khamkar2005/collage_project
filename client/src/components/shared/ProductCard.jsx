@@ -25,7 +25,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <Link to={`/products/${product._id}`} className="group block h-full">
-      <article className="surface-card relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-900/10">
+      <article className="surface-card relative flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-slate-900/10">
         <WishlistButton product={product} className="absolute right-4 top-4 z-10" />
 
         <div className="relative h-72 overflow-hidden bg-slate-100">
@@ -55,7 +55,7 @@ const ProductCard = ({ product }) => {
         <div className="flex flex-1 flex-col p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
-              Featured pick
+              Customer favorite
             </p>
             {product.numReviews > 0 ? (
               <div className="flex items-center gap-2">
@@ -76,15 +76,27 @@ const ProductCard = ({ product }) => {
             {product.description}
           </p>
 
-          <div className="mt-6 flex items-end justify-between gap-4">
-            <span className="text-3xl font-semibold tracking-tight text-slate-950">
-              {formatPrice(product.price)}
-            </span>
+          <div className="soft-divider mt-6 pt-5">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Price</p>
+                <span className="text-3xl font-semibold tracking-tight text-slate-950">
+                  {formatPrice(product.price)}
+                </span>
+              </div>
+              <span
+                className={`badge-chip ${
+                  product.stock > 0 ? 'bg-emerald-50/90 text-emerald-700' : 'bg-red-50/90 text-red-700'
+                }`}
+              >
+                {product.stock > 0 ? `${product.stock} left` : 'Sold out'}
+              </span>
+            </div>
 
             <button
               onClick={handleAddToCart}
               disabled={product.stock === 0}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition ${
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition ${
                 product.stock === 0
                   ? 'cursor-not-allowed bg-slate-200 text-slate-400'
                   : 'bg-slate-950 text-white hover:bg-primary-700'

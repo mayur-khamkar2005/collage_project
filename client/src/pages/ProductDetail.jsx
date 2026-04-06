@@ -139,7 +139,7 @@ const ProductDetail = () => {
           title="Product not found"
           message="The product you requested could not be loaded."
           action={() => navigate('/products')}
-          actionLabel="Back to catalog"
+          actionLabel="Back to products"
         />
       </div>
     );
@@ -149,7 +149,7 @@ const ProductDetail = () => {
     <div className="page-shell space-y-8 py-2">
       <button
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-primary-200 hover:text-primary-700"
+        className="btn-secondary"
       >
         <ArrowLeft size={18} />
         Back
@@ -203,6 +203,21 @@ const ProductDetail = () => {
               {currentProduct.description}
             </p>
 
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="stat-card px-4 py-4">
+                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Quality</p>
+                <p className="mt-2 text-lg font-semibold text-slate-950">Popular choice</p>
+              </div>
+              <div className="stat-card px-4 py-4">
+                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Shipping</p>
+                <p className="mt-2 text-lg font-semibold text-slate-950">Fast shipping available</p>
+              </div>
+              <div className="stat-card px-4 py-4">
+                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Returns</p>
+                <p className="mt-2 text-lg font-semibold text-slate-950">Easy returns</p>
+              </div>
+            </div>
+
             {currentProduct.stock > 0 ? (
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-3 py-2">
@@ -243,7 +258,7 @@ const ProductDetail = () => {
                   disabled
                   className="rounded-full bg-slate-200 px-5 py-3 text-sm font-semibold text-slate-400"
                 >
-                  Currently unavailable
+                  Out of stock
                 </button>
                 <WishlistButton
                   product={currentProduct}
@@ -264,9 +279,9 @@ const ProductDetail = () => {
               <MessageSquare size={20} />
             </div>
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Review</p>
+              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Reviews</p>
               <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">
-                Share your experience
+                Write a review
               </h2>
             </div>
           </div>
@@ -311,11 +326,11 @@ const ProductDetail = () => {
             </div>
 
             <button type="submit" disabled={submittingReview} className="btn-primary w-full">
-              {submittingReview ? 'Saving review...' : 'Submit review'}
+              {submittingReview ? 'Saving review...' : 'Post review'}
             </button>
 
             {!isAuthenticated ? (
-              <p className="text-sm text-slate-500">Login first if you want to leave or edit a review.</p>
+              <p className="text-sm text-slate-500">Sign in to leave a review.</p>
             ) : null}
           </form>
         </div>
@@ -323,7 +338,7 @@ const ProductDetail = () => {
         <div className="surface-card p-6 md:p-8">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Community feedback</p>
+              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Customer feedback</p>
               <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">
                 Customer reviews
               </h2>
