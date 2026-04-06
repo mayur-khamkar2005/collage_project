@@ -10,20 +10,20 @@ const CategoryShowcase = ({
 }) => {
   const categoryCards = storeCategories.map((category) => {
     const categoryProducts = products.filter((product) => product.category === category.slug);
-    const previewImage = categoryProducts[0]?.image || '/fallback-image.svg';
+    const previewImage = categoryProducts[0]?.image || category.previewImage || '/fallback-image.svg';
     const productCount = categoryProducts.length;
-    const productCountLabel = productCount > 0 ? `${productCount} items` : 'View page';
+    const productCountLabel = productCount > 0 ? `${productCount} items` : 'See products';
     const isActive = selectedCategory === category.slug;
 
     const commonClassName = `group overflow-hidden rounded-[28px] border p-5 text-left transition ${
       isActive
-        ? 'border-primary-300 bg-primary-50 shadow-lg shadow-primary-100/60'
-        : 'border-slate-200 bg-white hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-slate-900/5'
+        ? 'border-primary-300 bg-primary-50/90 shadow-lg shadow-primary-100/60'
+        : 'border-white/80 bg-white/80 hover:-translate-y-1 hover:border-primary-200 hover:shadow-xl hover:shadow-slate-900/5'
     }`;
 
     const content = (
       <>
-        <div className={`rounded-[24px] bg-gradient-to-br ${category.accentClassName} p-4`}>
+        <div className={`rounded-[24px] bg-gradient-to-br ${category.accentClassName} p-4 shadow-inner shadow-white/40`}>
           <img
             src={previewImage}
             alt={category.label}

@@ -9,8 +9,8 @@ import { toast } from '../../utils/toast';
 const navItemClassName = ({ isActive }) =>
   `rounded-full px-4 py-2 text-sm font-medium transition ${
     isActive
-      ? 'bg-primary-50 text-primary-700'
-      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+      ? 'bg-white text-primary-700 shadow-sm shadow-slate-900/5'
+      : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
   }`;
 
 const Navbar = () => {
@@ -31,20 +31,20 @@ const Navbar = () => {
   const wishlistHref = isAuthenticated ? '/wishlist' : '/login';
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/60 bg-white/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/60 bg-white/70 backdrop-blur-2xl">
       <div className="page-shell">
         <div className="flex min-h-20 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-lg font-bold text-white shadow-lg shadow-slate-900/15">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-primary-700 text-lg font-bold text-white shadow-lg shadow-slate-900/15">
               S
             </div>
             <div>
               <p className="text-lg font-semibold tracking-tight text-slate-950">ShopHub</p>
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Smart commerce</p>
+              <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Daily essentials</p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-2 lg:flex">
+          <nav className="hidden items-center gap-2 rounded-full border border-white/80 bg-white/65 px-2 py-2 shadow-sm shadow-slate-900/5 lg:flex">
             <NavLink to="/" className={navItemClassName}>
               Home
             </NavLink>
@@ -67,7 +67,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                  className="rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-slate-900"
                 >
                   Logout
                 </button>
@@ -87,7 +87,7 @@ const Navbar = () => {
           <div className="hidden items-center gap-3 md:flex">
             <Link
               to={wishlistHref}
-              className="relative rounded-full border border-slate-200 bg-white p-3 text-slate-600 transition hover:border-primary-200 hover:text-primary-700"
+              className="relative rounded-full border border-white/80 bg-white/85 p-3 text-slate-600 shadow-sm shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-primary-200 hover:text-primary-700"
               aria-label="Wishlist"
             >
               <Heart size={20} />
@@ -100,7 +100,7 @@ const Navbar = () => {
 
             <Link
               to="/cart"
-              className="relative rounded-full border border-slate-200 bg-white p-3 text-slate-600 transition hover:border-primary-200 hover:text-primary-700"
+              className="relative rounded-full border border-white/80 bg-white/85 p-3 text-slate-600 shadow-sm shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-primary-200 hover:text-primary-700"
               aria-label="Cart"
             >
               <ShoppingCart size={20} />
@@ -115,7 +115,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setIsOpen((current) => !current)}
-            className="rounded-full border border-slate-200 bg-white p-3 text-slate-600 transition hover:border-primary-200 hover:text-primary-700 lg:hidden"
+            className="rounded-full border border-white/80 bg-white/85 p-3 text-slate-600 shadow-sm shadow-slate-900/5 transition hover:border-primary-200 hover:text-primary-700 lg:hidden"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -127,7 +127,7 @@ const Navbar = () => {
         <div className="border-t border-slate-200/80 bg-white/95 backdrop-blur lg:hidden">
           <div className="page-shell py-4">
             <div className="surface-card p-4">
-              <div className="mb-4 rounded-2xl bg-slate-950 px-4 py-3 text-white">
+              <div className="mb-4 rounded-[24px] bg-gradient-to-r from-slate-950 via-slate-900 to-primary-700 px-4 py-4 text-white">
                 <p className="text-sm text-white/70">Signed in as</p>
                 <p className="font-semibold">{isAuthenticated ? user?.name ?? 'Member' : 'Guest'}</p>
               </div>

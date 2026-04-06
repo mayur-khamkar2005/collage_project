@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PackageCheck } from 'lucide-react';
 import { orderService } from '../services/orderService';
+import CatalogHeader from '../components/shared/CatalogHeader';
 import LoadingSpinner from '../components/shared/LoadingSpinner';
 import EmptyState from '../components/shared/EmptyState';
 import { formatDate, formatPrice } from '../utils/formatters';
@@ -54,20 +55,23 @@ const Orders = () => {
 
   return (
     <div className="page-shell space-y-8 py-2">
-      <section className="surface-card px-6 py-8 md:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="eyebrow">Orders</span>
-            <h1 className="section-heading mt-3">Track every order in one place</h1>
-            <p className="mt-3 max-w-2xl text-slate-500">
-              This page closes the loop on the shopping journey with order totals, dates, shipping data, and statuses.
-            </p>
-          </div>
-          <Link to="/products" className="btn-secondary">
-            Continue shopping
-          </Link>
-        </div>
-      </section>
+      <CatalogHeader
+        eyebrow="Orders"
+        title="Track every order in one place"
+        description="See past orders, delivery details, and your latest purchase updates."
+        meta={
+          <>
+            <span className="font-semibold text-slate-900">{orders.length}</span> orders placed
+          </>
+        }
+        actions={
+          <>
+            <Link to="/products" className="btn-secondary">
+              Continue shopping
+            </Link>
+          </>
+        }
+      />
 
       <div className="space-y-4">
         {orders.map((order) => (
@@ -75,7 +79,7 @@ const Orders = () => {
             <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="rounded-2xl bg-primary-50 p-3 text-primary-600">
+                  <div className="icon-shell">
                     <PackageCheck size={20} />
                   </div>
                   <div>
@@ -101,7 +105,7 @@ const Orders = () => {
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
               <div className="space-y-3">
                 {order.items.map((item) => (
-                  <div key={`${order._id}-${item.product}`} className="flex gap-4 rounded-[24px] bg-slate-50 p-4">
+                  <div key={`${order._id}-${item.product}`} className="surface-subtle flex gap-4 p-4">
                     <img
                       src={item.image || '/fallback-image.svg'}
                       alt={item.name}
@@ -118,7 +122,7 @@ const Orders = () => {
                 ))}
               </div>
 
-              <div className="rounded-[24px] bg-slate-50 p-5">
+              <div className="surface-subtle p-5">
                 <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Shipping address</p>
                 <div className="mt-4 space-y-1 text-sm text-slate-600">
                   <p>{order.shippingAddress.street}</p>

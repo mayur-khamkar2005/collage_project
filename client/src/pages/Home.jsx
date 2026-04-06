@@ -12,18 +12,18 @@ import { toast } from '../utils/toast';
 
 const highlights = [
   {
-    title: 'Curated picks',
-    description: 'A calmer storefront with cleaner cards, smarter filters, and sharper product pages.',
+    title: 'Top picks',
+    description: 'Shop bestsellers, everyday essentials, and fresh new arrivals in one place.',
     icon: Sparkles
   },
   {
-    title: 'Secure checkout',
-    description: 'Protected orders, stock validation, and stronger backend safeguards behind every purchase.',
+    title: 'Easy checkout',
+    description: 'Review your bag, add your address, and place your order in just a few steps.',
     icon: ShieldCheck
   },
   {
-    title: 'Fast delivery',
-    description: 'A smoother cart and checkout flow that keeps shoppers moving without dead ends.',
+    title: 'Order updates',
+    description: 'Save favorites for later and keep an eye on every order after checkout.',
     icon: Truck
   }
 ];
@@ -52,7 +52,7 @@ const Home = () => {
   }, [dispatch]);
 
   if (loadingPage) {
-    return <LoadingSpinner size="lg" message="Loading the storefront..." />;
+    return <LoadingSpinner size="lg" message="Loading products..." />;
   }
 
   return (
@@ -60,13 +60,12 @@ const Home = () => {
       <section className="surface-card overflow-hidden px-6 py-10 md:px-10 md:py-14">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <span className="eyebrow">Refined shopping experience</span>
+            <span className="eyebrow">New in store</span>
             <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              A cleaner storefront for discovering products without the clutter.
+              Shop everyday favorites, bestsellers, and new finds.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-500">
-              ShopHub now feels faster, sharper, and more complete across browsing, cart,
-              checkout, wishlist, and order tracking.
+              From home essentials to travel gear, everything is easier to browse, save, and order.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -79,25 +78,25 @@ const Home = () => {
             </div>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-3xl border border-primary-100 bg-primary-50 px-4 py-4">
+              <div className="stat-card border-primary-100 bg-primary-50/85">
                 <p className="text-3xl font-semibold text-slate-950">{products.length}</p>
-                <p className="mt-1 text-sm text-slate-500">Featured products loaded</p>
+                <p className="mt-1 text-sm text-slate-500">Products ready to shop</p>
               </div>
-              <div className="rounded-3xl border border-slate-200 bg-slate-50 px-4 py-4">
+              <div className="stat-card">
                 <p className="text-3xl font-semibold text-slate-950">24/7</p>
-                <p className="mt-1 text-sm text-slate-500">API health checks and protected flows</p>
+                <p className="mt-1 text-sm text-slate-500">Easy checkout any time you are ready</p>
               </div>
-              <div className="rounded-3xl border border-amber-100 bg-amber-50 px-4 py-4">
+              <div className="stat-card border-amber-100 bg-amber-50/85">
                 <p className="text-3xl font-semibold text-slate-950">New</p>
-                <p className="mt-1 text-sm text-slate-500">Reviews, wishlist, and order history</p>
+                <p className="mt-1 text-sm text-slate-500">Wishlist, reviews, and past orders</p>
               </div>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             {highlights.map(({ title, description, icon }) => (
-              <div key={title} className="rounded-[26px] border border-slate-200 bg-slate-50/80 p-5">
-                <div className="mb-4 inline-flex rounded-2xl bg-white p-3 text-primary-600 shadow-sm">
+              <div key={title} className="surface-subtle p-5">
+                <div className="icon-shell mb-4">
                   {createElement(icon, { size: 22 })}
                 </div>
                 <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
@@ -110,22 +109,22 @@ const Home = () => {
 
       <CategoryShowcase
         products={products}
-        title="Six ready-made categories for your storefront"
-        description="The sample catalog now includes structured categories and product art so the store feels populated from the first load."
+        title="Shop by department"
+        description="Browse the main categories and head straight to what you need."
       />
 
       <section className="space-y-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="eyebrow">Featured collection</span>
-            <h2 className="section-heading mt-3">Fresh inventory ready to explore</h2>
+            <span className="eyebrow">Popular right now</span>
+            <h2 className="section-heading mt-3">Products shoppers are loving</h2>
             <p className="mt-3 max-w-2xl text-slate-500">
-              Browse the latest products, save favorites, and move straight into checkout with a cleaner flow.
+              See what is new, save your favorites, and add the right picks to your bag.
             </p>
           </div>
 
           <Link to="/products" className="btn-secondary">
-            View full catalog
+            Shop all products
             <ArrowRight size={18} />
           </Link>
         </div>
@@ -133,7 +132,7 @@ const Home = () => {
         {products.length === 0 ? (
           <EmptyState
             title="No products available"
-            message="Add a few products from the backend and they will appear here automatically."
+            message="Products will show up here as soon as you add them."
           />
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">

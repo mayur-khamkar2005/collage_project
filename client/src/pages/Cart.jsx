@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { removeFromCart, updateQuantity, clearCart } from '../store/slices/cartSlice';
 import { formatPrice } from '../utils/formatters';
+import CatalogHeader from '../components/shared/CatalogHeader';
 import EmptyState from '../components/shared/EmptyState';
 import { toast } from '../utils/toast';
 
@@ -55,26 +56,26 @@ const Cart = () => {
 
   return (
     <div className="page-shell space-y-8 py-2">
-      <section className="surface-card px-6 py-8 md:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="eyebrow">Cart</span>
-            <h1 className="section-heading mt-3">Review your items before checkout</h1>
-            <p className="mt-3 max-w-2xl text-slate-500">
-              Update quantities, remove products, and move directly into the new checkout flow.
-            </p>
-          </div>
-
-          <div className="rounded-3xl bg-slate-50 px-5 py-4 text-sm text-slate-500">
+      <CatalogHeader
+        eyebrow="Cart"
+        title="Review your items before checkout"
+        description="Update quantities, remove items, and head to checkout when you are ready."
+        meta={
+          <>
             <span className="font-semibold text-slate-900">{items.length}</span> items in your cart
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        actions={
+          <>
+            <span className="badge-chip">Bag total {formatPrice(total)}</span>
+          </>
+        }
+      />
 
       <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-4">
           {items.map((item) => (
-            <article key={item._id} className="surface-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
+            <article key={item._id} className="surface-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
               <img
                 src={item.image || '/fallback-image.svg'}
                 alt={item.name}
@@ -82,7 +83,10 @@ const Cart = () => {
               />
 
               <div className="flex-1">
-                <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Cart item</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Cart item</p>
+                  {item.category ? <span className="badge-chip capitalize">{item.category}</span> : null}
+                </div>
                 <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-950">{item.name}</h2>
                 <p className="mt-2 text-base font-semibold text-primary-700">{formatPrice(item.price)}</p>
               </div>
@@ -126,9 +130,9 @@ const Cart = () => {
           ))}
         </div>
 
-        <aside className="surface-card h-fit p-6">
+        <aside className="surface-card h-fit p-6 lg:sticky lg:top-28">
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-primary-50 p-3 text-primary-600">
+            <div className="icon-shell">
               <ShoppingBag size={20} />
             </div>
             <div>
@@ -137,7 +141,7 @@ const Cart = () => {
             </div>
           </div>
 
-          <div className="mt-6 space-y-3 rounded-[24px] bg-slate-50 p-5">
+          <div className="surface-subtle mt-6 space-y-3 p-5">
             <div className="flex items-center justify-between text-sm text-slate-500">
               <span>Subtotal</span>
               <span>{formatPrice(total)}</span>

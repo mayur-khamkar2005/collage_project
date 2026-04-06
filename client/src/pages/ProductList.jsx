@@ -52,9 +52,9 @@ const ProductList = () => {
   return (
     <div className="page-shell space-y-8 py-2">
       <CatalogHeader
-        eyebrow="Catalog"
-        title="Browse every product with smarter controls"
-        description="Search, sort, filter by price, and move through paginated results without losing your place."
+        eyebrow="Shop all"
+        title="Find the right product for you"
+        description="Search by name, browse by category, and filter by price."
         meta={
           <>
             Showing <span className="font-semibold text-slate-900">{pagination.total}</span> items
@@ -81,8 +81,8 @@ const ProductList = () => {
 
       <CategoryShowcase
         products={products}
-        title="Jump between catalog categories"
-        description="Open a dedicated category page from any card, or keep using the catalog filters below for a broader search."
+        title="Shop by department"
+        description="Open any department to see everything in one place, or keep browsing all products here."
         selectedCategory={filters.category}
         allCategoriesHref="/products"
       />
@@ -90,7 +90,7 @@ const ProductList = () => {
       <ProductGrid
         products={products}
         loading={loading}
-        loadingMessage="Refreshing products..."
+        loadingMessage="Loading products..."
         emptyTitle="No matching products"
         emptyMessage="Try widening your search or clearing one of the filters to see more results."
         action={() => setFilters(defaultFilters)}
