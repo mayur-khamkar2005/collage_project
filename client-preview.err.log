@@ -1,0 +1,27 @@
+[31mfailed to load config from C:\Users\MAYUR\OneDrive\Desktop\test1\client\vite.config.js[39m
+[31merror when starting dev server:
+Error: Build failed with 1 error:
+
+[plugin externalize-deps]
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at spawn (node:child_process:753:9)
+    at Object.execFile (node:child_process:346:17)
+    at exec (node:child_process:233:25)
+    at optimizeSafeRealPathSync (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:1954:2)
+    at windowsSafeRealPathSync (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:1940:3)
+    at getRealPath (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:32398:36)
+    at tryResolveRealFileOrType (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:32392:9)
+    at tryCleanFsResolve (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:32136:21)
+    at tryFsResolve (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:32129:14)
+    at aggregateBindingErrorsIntoJsError (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/rolldown/dist/shared/error-BLhcSyeg.mjs:48:18)
+    at unwrapBindingResult (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/rolldown/dist/shared/error-BLhcSyeg.mjs:18:128)
+    at #build (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/rolldown/dist/shared/rolldown-build-CPrIX9V6.mjs:3313:34)
+    at async bundleConfigFile (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:34618:17)
+    at async bundleAndLoadConfigFile (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:34526:18)
+    at async loadConfigFromFile (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:34495:42)
+    at async resolveConfig (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:34119:22)
+    at async _createServer (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/chunks/node.js:25993:65)
+    at async CAC.<anonymous> (file:///C:/Users/MAYUR/OneDrive/Desktop/test1/client/node_modules/vite/dist/node/cli.js:709:18) {
+  errors: [Getter/Setter]
+}[39m
